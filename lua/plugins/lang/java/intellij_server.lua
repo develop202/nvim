@@ -30,6 +30,8 @@ return {
         java_home = server_java_home,
         connection = { mode = "socket" },
 
+        completion = { caseSensitivity = "none" },
+
         on_attach = function(client, bufnr)
           if not vim.g.spring_boot_ls_enabled then
             if require("spring_boot.util").has_spring_boot_dependency(client.root_dir) then

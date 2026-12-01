@@ -37,6 +37,7 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function(args)
     local filetype = args.match
     local exact_matches = {
+      [""] = true,
       ["Outline"] = true,
       ["JavaProjects"] = true,
       ["dbui"] = true,
@@ -49,6 +50,7 @@ vim.api.nvim_create_autocmd("FileType", {
       ["help"] = true,
       ["lazy"] = true,
       ["mason"] = true,
+      ["noice"] = true,
       ["notify"] = true,
       ["toggleterm"] = true,
       ["trouble"] = true,

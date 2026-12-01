@@ -1,6 +1,8 @@
 if not OwnUtil.sys.is_termux() then
   vim.g.font_italic = true
 end
+
+local font_italic = vim.g.font_italic
 local hl = OwnUtil.utils
 return {
   -- add gruvbox
@@ -36,20 +38,20 @@ return {
         -- lsp inlayhint高亮
         LspInlayHint = { bg = "#3a3234", fg = "#969696" },
 
-        NeoTreeMessage = { fg = "#625d51", italic = vim.g.font_italic },
-        NeoTreeRootName = { bold = true, italic = vim.g.font_italic },
-        NeoTreeGitConflict = { bold = true, fg = "#ff8700", italic = vim.g.font_italic },
-        NeoTreeGitUntracked = { fg = "#ff8700", italic = vim.g.font_italic },
+        NeoTreeMessage = { fg = "#625d51", italic = font_italic },
+        NeoTreeRootName = { bold = true, italic = font_italic },
+        NeoTreeGitConflict = { bold = true, fg = "#ff8700", italic = font_italic },
+        NeoTreeGitUntracked = { fg = "#ff8700", italic = font_italic },
 
         SpringBootIcon = { fg = "#57965c" },
         PropertiesIcon = { fg = "#ced0d6" },
       },
       italic = {
         -- termux上关闭斜体
-        strings = vim.g.font_italic,
-        emphasis = vim.g.font_italic,
-        comments = vim.g.font_italic,
-        folds = vim.g.font_italic,
+        strings = font_italic,
+        emphasis = font_italic,
+        comments = font_italic,
+        folds = font_italic,
       },
     },
   },

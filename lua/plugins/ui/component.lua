@@ -105,7 +105,7 @@ return {
             local ft_icon = ""
             local ft = vim.bo.filetype
             local icon, icon_hl = require("nvim-web-devicons").get_icon_by_filetype(ft, { default = true })
-            ft_icon = wrap_hl(icon_hl, " " .. icon .. " "--[[ .. " " .. ft ]])
+            ft_icon = wrap_hl(icon_hl, " " .. icon .. " " .. ft)
 
             -- E. 调试图标 (右侧，保留原色)
             local debug_info = ""
@@ -121,7 +121,7 @@ return {
             local curr_keys = ""
             ---@diagnostic disable-next-line: undefined-field
             if package.loaded["noice"] and require("noice").api.status.command.has() then
-              local keys_limit = win_width > 100 and 20 or 10
+              local keys_limit = 5 --[[ win_width > 100 and 20 or 10 ]]
               curr_keys =
                 ---@diagnostic disable-next-line: undefined-field
                 wrap_hl("StatusKeyRed", " " .. truncate(require("noice").api.status.command.get(), keys_limit))
@@ -190,10 +190,10 @@ return {
             reveal = { "close" },
           },
 
-        -- stylua: ignore
-        close_command = function(n) Snacks.bufdelete(n) end,
-        -- stylua: ignore
-        right_mouse_command = function(n) Snacks.bufdelete(n) end,
+          -- stylua: ignore
+          close_command = function(n) Snacks.bufdelete(n) end,
+          -- stylua: ignore
+          right_mouse_command = function(n) Snacks.bufdelete(n) end,
           diagnostics = "nvim_lsp",
           always_show_bufferline = false,
           diagnostics_indicator = function(_, _, diag)

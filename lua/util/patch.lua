@@ -58,6 +58,10 @@ M.patches = {
       search = "on_attach = function%(client, bufnr%)",
       replace = 'on_attach = function(client, bufnr)\n      require("intellij-lsp").config.on_attach(client, bufnr)',
     },
+    {
+      search = [[runTestCodeLens = cfg.run ~= false and cfg.test ~= false and require('intellij-lsp.run').has_dap(),]],
+      replace = [[runTestCodeLens = cfg.run ~= false and cfg.test ~= false and require('intellij-lsp.run').has_dap(),completion = { caseSensitivity = "none" },]],
+    },
   },
   ["intellij-lsp"] = {
     {
@@ -95,13 +99,16 @@ M.patches = {
       search = [[  if pcall(require, "jdtls") then
     -- Loading nvim-jdtls just installed its own equivalent handler. Prefer it
     -- rather than clobbering it.
-    return]],
-      replace = [[  if not vim.g.intellij then
+    return
+  end]],
+      --[[ replace = [[  if not vim.g.intellij then
     if pcall(require, "jdtls") then
       -- Loading nvim-jdtls just installed its own equivalent handler. Prefer it
       -- rather than clobbering it.
       return
-    end]],
+    end
+  end]]
+      replace = "",
     },
   },
 
