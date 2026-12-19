@@ -39,6 +39,8 @@ return {
         inlay_hints = {
           enabled = true,
         },
+        -- 忽略大小写匹配
+        completion = { case_sensitivity = "none" },
       }
     end,
     config = function(_, opts)

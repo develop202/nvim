@@ -208,9 +208,9 @@ return {
         default_sdk = vim.env["$JAVA_17_HOME"] or nil, -- JDK for projects that do not configure their own
 
         on_attach = function(client, bufnr)
+          vim.notify(client.name .. " attached buffer " .. bufnr)
           if not vim.g.spring_boot_ls_enabled then
             if require("spring_boot.util").has_spring_boot_dependency(client.root_dir) then
-              vim.notify(client.name .. " attached buffer " .. bufnr)
               vim.lsp.enable("spring-boot")
               vim.g.spring_boot_ls_enabled = true
             end

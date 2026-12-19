@@ -76,7 +76,11 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.o.clipboard = "unnamedplus"
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    (vim.hl or vim.highlight).on_yank()
+    if vim.fn.has("nvim-0.13") == 1 then
+      (vim.hl or vim.highlight).hl_op() -- Neovim 0.13+
+    else
+      (vim.hl or vim.highlight).on_yank()
+    end
     local copy_to_unnamedplus = require("vim.ui.clipboard.osc52").copy("+")
     copy_to_unnamedplus(vim.v.event.regcontents)
     local copy_to_unnamed = require("vim.ui.clipboard.osc52").copy("*")

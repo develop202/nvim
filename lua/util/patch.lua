@@ -54,21 +54,21 @@ M.patches = {
   },
 
   ["intellij-lsp.client"] = {
-    {
-      search = "on_attach = function%(client, bufnr%)",
-      replace = 'on_attach = function(client, bufnr)\n      require("intellij-lsp").config.on_attach(client, bufnr)',
-    },
+    -- {
+    --   search = "on_attach = function%(client, bufnr%)",
+    --   replace = 'on_attach = function(client, bufnr)\n      require("intellij-lsp").config.on_attach(client, bufnr)',
+    -- },
     {
       search = [[runTestCodeLens = cfg.run ~= false and cfg.test ~= false and require('intellij-lsp.run').has_dap(),]],
       replace = [[runTestCodeLens = cfg.run ~= false and cfg.test ~= false and require('intellij-lsp.run').has_dap(),completion = { caseSensitivity = "none" },]],
     },
   },
-  ["intellij-lsp"] = {
-    {
-      search = "M.config = vim%.tbl_extend%('force', {",
-      replace = "M.config = vim.tbl_extend('force', {\n    on_attach = function(client, bufnr) end,",
-    },
-  },
+  -- ["intellij-lsp"] = {
+  --   {
+  --     search = "M.config = vim%.tbl_extend%('force', {",
+  --     replace = "M.config = vim.tbl_extend('force', {\n    on_attach = function(client, bufnr) end,",
+  --   },
+  -- },
 
   ["kulala.config.parser"] = {
     {

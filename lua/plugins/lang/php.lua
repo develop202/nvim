@@ -1,4 +1,4 @@
-local lsp = "phpactor"
+local lsp = "phpantom_lsp"
 
 return {
 
@@ -11,6 +11,9 @@ return {
         },
         intelephense = {
           enabled = lsp == "intelephense",
+        },
+        phpantom_lsp = {
+          enabled = lsp == "phpantom_lsp",
         },
         [lsp] = {
           enabled = true,
