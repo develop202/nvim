@@ -17,14 +17,25 @@ return {
         markdown_ls = {},
         jdtls = {},
         lua_ls = config.lua_ls,
-        basedpyright = {
-          settings = {
-            basedpyright = {
-              analysis = {
-                -- basedpyright检查模式:常规
-                typeCheckingMode = "standard",
-              },
-            },
+        -- basedpyright = {
+        --   settings = {
+        --     basedpyright = {
+        --       analysis = {
+        --         -- basedpyright检查模式:常规
+        --         typeCheckingMode = "standard",
+        --       },
+        --     },
+        --   },
+        -- },
+
+        pyrefly = {},
+        bashls = {
+          filetypes = {
+            "bash",
+            "csh",
+            "ksh",
+            "sh",
+            "zsh",
           },
         },
         clangd = config.clangd,
@@ -58,6 +69,9 @@ return {
       },
       setup = {
         jdtls = function()
+          return true
+        end,
+        basedpyright = function()
           return true
         end,
         kotlin_lsp = function()
@@ -277,6 +291,7 @@ return {
       local ensure_installed = {
         -- python
         "basedpyright",
+        "pyrefly",
         "debugpy",
         "ruff",
         "isort",

@@ -22,7 +22,7 @@ return {
       -- registers a `kotlin` adapter and the `:KotlinDebug` command on top.
       -- See the "Debugging Support" section below for details.
     },
-    opts = function()
+    config = function()
       local mason_registry = require("mason-registry")
       if mason_registry.is_installed("kotlin-lsp") then
         local install_path = vim.fn.expand("$MASON/packages/kotlin-lsp/kotlin-server-*")
@@ -34,7 +34,7 @@ return {
         end
       end
 
-      return {
+      local opts = {
         jdk_for_symbol_resolution = vim.env["$JAVA_17_HOME"] or nil,
         inlay_hints = {
           enabled = true,
@@ -42,8 +42,6 @@ return {
         -- 忽略大小写匹配
         completion = { case_sensitivity = "none" },
       }
-    end,
-    config = function(_, opts)
       if vim.g.intellij ~= false then
         return
       end

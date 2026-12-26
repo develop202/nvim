@@ -361,14 +361,32 @@ M.config.clangd = {
   },
 }
 
+local jobstart = function(args, label, opts)
+  opts = opts or {}
+  local result = vim.system(args, { env = opts.env or {}, text = true }):wait()
+  local level = result.code == 0 and vim.log.levels.INFO or vim.log.levels.WARN
+  vim.notify(string.format("%s -> exit %d", label, result.code), level)
+  if result.stderr and result.stderr ~= "" then
+    vim.notify(result.stderr, vim.log.levels.WARN)
+  end
+end
+
 --- intellij系列Termux端适配
 ---@param lsp_install_path string lsp安装根目录 需子目录是bin
 M.intellij_termux_adapted = function(lsp_install_path)
   local ok_file_path = lsp_install_path .. "/ok"
+
   if OwnUtil.sys.is_termux() and not vim.uv.fs_stat(ok_file_path) then
     local server_path = lsp_install_path .. "/bin/intellij-server"
-    vim.notify(server_path)
-    vim.cmd("!grun --configure " .. server_path)
+    local jbr_path = lsp_install_path .. "/jbr"
+
+    jobstart({ "grun", "-f", "-c", server_path }, "intellij-server")
+    jobstart({ "grun", "-f", "-c", jbr_path .. "/bin/java" }, "jbr java", {
+      env = {
+        LD_LIBRARY_PATH = jbr_path .. "/lib" .. (vim.env.LD_LIBRARY_PATH and (":" .. vim.env.LD_LIBRARY_PATH) or ""),
+      },
+    })
+    jobstart({ "grun", "-f", "-c", jbr_path .. "/lib/jspawnhelper" }, "jbr jspawnhelper")
 
     local file = io.open(lsp_install_path .. "/bin/intellij-server.vmoptions", "r+")
     if file then

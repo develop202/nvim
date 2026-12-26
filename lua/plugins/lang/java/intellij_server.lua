@@ -179,7 +179,11 @@ return {
     "JetBrains/intellij-lsp.nvim",
     ft = { "java", "kotlin" },
     dependencies = { "mfussenegger/nvim-dap" }, -- optional: run and debug
-    opts = function()
+    config = function()
+      if vim.g.intellij ~= "official" then
+        return
+      end
+
       local server_path = nil
       local mason_registry = require("mason-registry")
       if mason_registry.is_installed("intellij-server") then
@@ -192,7 +196,7 @@ return {
         end
         server_path = install_path .. "/bin/intellij-server"
       end
-      return {
+      local opts = {
         server_download = false,
 
         autotrigger = false, -- open the completion menu on "."
@@ -217,12 +221,6 @@ return {
           end
         end,
       }
-    end,
-
-    config = function(_, opts)
-      if vim.g.intellij ~= "official" then
-        return
-      end
       require("intellij-lsp").setup(opts)
     end,
     keys = vim.g.intellij == "official" and {
